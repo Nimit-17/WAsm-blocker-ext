@@ -1,0 +1,37 @@
+{
+  "manifest_version": 3,
+  "name": "Blob/Data Download Blocker",
+  "description": "Blocks WebAssembly execution and Blob/File/object-URL/data-URL reassembly and downloads for HTML smuggling testing.",
+  "version": "1.0.0",
+  "permissions": [
+    "downloads"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "<all_urls>"
+      ],
+      "js": [
+        "content-bootstrap.js"
+      ],
+      "run_at": "document_start",
+      "all_frames": true
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "injected-guard.js"
+      ],
+      "matches": [
+        "<all_urls>"
+      ]
+    }
+  ]
+}
